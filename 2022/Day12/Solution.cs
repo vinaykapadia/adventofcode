@@ -6,7 +6,8 @@ internal class Solution : ISolver
 
     public object PartOne(string input)
     {
-        return 0;
+        (int x, int y) start = (0, 0);
+        return start;
     }
 
     public object PartTwo(string input)
