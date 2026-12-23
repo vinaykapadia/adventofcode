@@ -9,8 +9,12 @@ class SplashScreenImpl : ISplashScreen {
 
         var color = Console.ForegroundColor;
         Write(0xcc00, false, "           ▄█▄ ▄▄█ ▄ ▄ ▄▄▄ ▄▄ ▄█▄  ▄▄▄ ▄█  ▄▄ ▄▄▄ ▄▄█ ▄▄▄\n           █▄█ █ █ █ █ █▄█ █ █ █   █ █ █▄ ");
-            Write(0xcc00, false, " █  █ █ █ █ █▄█\n           █ █ █▄█ ▀▄▀ █▄▄ █ █ █▄  █▄█ █   █▄ █▄█ █▄█ █▄▄  {'year': 2026}\n          ");
-            Write(0xcc00, false, "  \n           ");
+            Write(0xcc00, false, " █  █ █ █ █ █▄█\n           █ █ █▄█ ▀▄▀ █▄▄ █ █ █▄  █▄█ █   █▄ █▄█ █▄█ █▄▄  {:year 2026}\n            ");
+            Write(0xcc00, false, "\n           ");
+            Write(0xcccccc, false, ".--_T\n           'o-OO\\.----.\n           'o--o'.--_T\n           'o-OO\\.----.\n           'o--o'.--_T\n");
+            Write(0xcccccc, false, "           'o-OO\\.--_T\n           'o-OO\\.----.\n           'o--o'.--_T\n           'o-OO\\.----.\n      ");
+            Write(0xcccccc, false, "     'o--o'.--_T\n           'o-OO\\.----.\n           'o--o'.----.\n           'o--o'.--_T\n           '");
+            Write(0xcccccc, false, "o-OO\\.--_T\n           'o-OO\\.----.\n           'o--o'");
             Write(0x666666, false, "  -    ");
             Write(0xff0000, false, "_");
             Write(0xaaaaaa, false, "||");
@@ -18,12 +22,11 @@ class SplashScreenImpl : ISplashScreen {
             Write(0xff0000, false, "/__\\");
             Write(0x666666, false, "       /__\\   -   ///////  ///////// #@  ");
             Write(0xcccccc, false, " 1 ");
-            Write(0xffff66, false, "*");
-            Write(0x666666, false, "*\n           .--_T ");
+            Write(0xffff66, false, "**\n                 ");
             Write(0xff0000, false, "|_");
             Write(0x9b715b, false, "n");
             Write(0xff0000, false, "|  /\\");
-            Write(0x666666, false, "   |_n|      ///////  ///////// ###       \n           'o-OO\\IIIII");
+            Write(0x666666, false, "   |_n|      ///////  ///////// ###       \n           IIIIIIIIIII");
             Write(0xff0000, false, "/__\\");
             Write(0x666666, false, "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII/##  ");
             Write(0xcccccc, false, "12 ");
