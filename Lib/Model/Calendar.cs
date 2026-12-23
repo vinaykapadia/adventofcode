@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using AngleSharp.Css.Dom;
 using AngleSharp.Dom;
 
 namespace AdventOfCode.Lib.Model;
@@ -93,17 +94,18 @@ class Calendar {
 
         foreach (var textNode in GetText(calendar)) {
             var text = textNode.Text();
-            var style = textNode.ParentElement.ComputeCurrentStyle();
-            var rgbaColor = style["color"];
-            var bold = !string.IsNullOrEmpty(style["text-shadow"]);
+            var element = textNode.ParentElement;
+            var style = TryComputeCurrentStyle(element);
+            var rgbaColor = style?["color"];
+            if (string.IsNullOrEmpty(rgbaColor)) {
+                rgbaColor = GetFallbackColor(element);
+            }
+            var bold = !string.IsNullOrEmpty(style?["text-shadow"]);
 
-            if (style["position"] == "absolute" ||
-                textNode.ParentElement.ParentElement.ComputeCurrentStyle()["position"] == "absolute"
-            ) {
+            if (style?["position"] == "absolute") {
                 continue;
             }
-            var widthSpec = string.IsNullOrEmpty(style["width"]) ?
-                textNode.ParentElement.ParentElement.ComputeCurrentStyle()["width"] : style["width"];
+            var widthSpec = style?["width"];
             if (widthSpec != null) {
 
                 var m = Regex.Match(widthSpec, "[.0-9]+");
@@ -140,6 +142,24 @@ class Calendar {
 
 
         return new Calendar { Year = year, Theme = theme, Lines = lines };
+    }
+
+    private static ICssStyleDeclaration TryComputeCurrentStyle(IElement element) {
+        try {
+            return element.ComputeCurrentStyle();
+        } catch (InvalidOperationException ex) when (ex.Message == "Unsupported unit cannot be converted.") {
+            return null;
+        }
+    }
+
+    private static string GetFallbackColor(IElement element) {
+        if (element.Matches(".calendar-day")) {
+            return "rgba(204,204,204,1)";
+        }
+        if (element.Matches(".calendar a")) {
+            return "rgba(102,102,102,1)";
+        }
+        return "rgba(204,204,204,1)";
     }
 
     private static IEnumerable<INode> GetText(INode element) {
